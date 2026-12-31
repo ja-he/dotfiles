@@ -27,7 +27,7 @@ bindsym $mod+Shift+q kill
 bindsym $mod+q exec wl-paste | qrencode -o - |  feh --zoom fill --geometry 800x800 --force-aliasing -
 
 # valid alternative programs are dmenu, rofi, tofi, ...
-bindsym $mod+d exec rofi -show run
+bindsym $mod+d exec fuzzel
 bindsym $mod+shift+d exec rofi -show window
 
 # moving workspaces to other display (output names resolved dynamically by position)
@@ -273,3 +273,4 @@ include /etc/sway/config.d/*
 
 # STARTUP ----------------------------------------------------------------------
 exec dunst
+exec_always pkill kanshi; exec kanshi
