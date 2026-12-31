@@ -1,19 +1,17 @@
 [theme.overrides]
+# --- BEGIN COLORS ---
 
 idle_fg = "#aaaaaa"
-idle_bg = "#ffffff"
-
-info_fg = "#000000"
-info_bg = "#ffffff"
-
-warning_fg = "#000000"
-warning_bg = "#fff0cc"
-
-critical_fg = "#000000"
-critical_bg = "#ffcccc"
-
-good_fg = "#000000"
-good_bg = "#c2edab"
+idle_bg = "#000000"
+info_fg = "#ffffff"
+info_bg = "#000000"
+warning_fg = "#fff0cc"
+warning_bg = "#000000"
+critical_fg = "#ffcccc"
+critical_bg = "#000000"
+good_fg = "#c2edab"
+good_bg = "#000000"
+# --- END COLORS ---
 
 separator = ""
 
@@ -22,6 +20,7 @@ icons = "awesome5"
 [icons.overrides]
 sun = ""
 moon = ""
+lightbulb = ""
 toggle_on = ""
 toggle_off = ""
 theme = ""
@@ -53,10 +52,11 @@ alert =  1.0
 [[block]]
 block = "memory"
 format = " $icon $mem_avail.eng(prefix:M)/$mem_total.eng(prefix:M)($mem_total_used_percents.eng(w:2)) "
+interval = 2
 
 [[block]]
 block = "cpu"
-interval = 0.25
+interval = 0.2
 format = " $icon $barchart ($frequency ($utilization)) "
 
 [[block]]
@@ -65,11 +65,11 @@ interval = 10
 format = " $icon[cpu:$average] "
 chip = "k10temp-pci-00c3"
 
-[[block]]
-block = "temperature"
-interval = 10
-format = " $icon[gpu:$average] "
-chip = "amdgpu-pci-0900"
+# [[block]]
+# block = "temperature"
+# interval = 10
+# format = " $icon[gpu:$average] "
+# chip = "amdgpu-pci-0900"
 
 [[block]]
 block = "net"
@@ -80,7 +80,7 @@ format_alt = "  $icon[ ^icon_net_down $graph_down$speed_down.eng(prefix:K) ^icon
 block = "battery"
 format = " $percentage $time "
 interval = 10
-device = "BAT1"
+device = "BAT0"
 
 [[block]]
 block = "backlight"
